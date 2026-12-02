@@ -72,3 +72,12 @@ tests/
 
 attn_vis/
 attention_weights.npy
+# Reproduction dependencies (Isaac Lab 2.3.2 source snapshot)
+.deps/
+
+# Derived mjlab checkpoints (rebuild with mjlab_ame/scripts/convert_isaac_lab_ckpt.py)
+pretrained/mjlab_ame*.pt
+MUJOCO_LOG.TXT
+
+# Video artifacts: tracked by Git LFS, but GitHub rejects LFS uploads to public forks
+experiments/**/*.mp4

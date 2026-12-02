@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mjlab_ame"
+version = "0.1.0"
+description = "AME terrain encoder locomotion task port for mjlab 1.6.0"
+requires-python = ">=3.10"
+dependencies = ["mjlab>=1.6.0"]
+
+[tool.setuptools.packages.find]
+include = ["mjlab_ame*"]

@@ -213,3 +213,25 @@ Our implementation mostly follows the paper design, with three small adjustments
 - Training script: [run_train.sh](run_train.sh)
 - Play script: [run_play.sh](run_play.sh)
 - Pretrained folder: [pretrained/](pretrained/)
+
+---
+
+## Reproduction Artifacts (added in this reproduction run)
+
+- Environment setup (Isaac Sim 5.1.0 + Isaac Lab 2.3.2 + RSL-RL 3.0.1): [experiments/setup_env.sh](experiments/setup_env.sh)
+- Evaluation / ablation / plotting tools and raw results: [experiments/README.md](experiments/README.md)
+- Experiment report (Chinese): [report/实验报告.md](report/实验报告.md) · [report/AME_Locomotion_实验报告.docx](report/AME_Locomotion_实验报告.docx)
+- Note: [scripts/rsl_rl/play.py](scripts/rsl_rl/play.py) carries a backwards-compatible import patch for Isaac Lab >= 2.3.1
+  (the pretrained-checkpoint helper moved to `isaaclab_rl.utils`).
+
+## MJlab 1.6.0 Port (branch `mjlab`)
+
+The same AME G1-29DoF velocity task is ported to [mjlab 1.6.0](https://github.com/mujocolab/mjlab) (MuJoCo-Warp + RSL-RL 5.4.2):
+
+- Port package: [mjlab_ame/](mjlab_ame/) — registers `AME-G1-29DOF-MJLab-v0` (AME1) and `AME-G1-29DOF-MJLab-AME2-v0` (AME2).
+- Environment (separate from the Isaac Lab env): `conda create -n ame_mjlab python=3.12`, then
+  `pip install -e <path-to-mjlab-1.6.0>` and `pip install -e mjlab_ame`.
+- Train: `python mjlab_ame/scripts/train.py AME-G1-29DOF-MJLab-v0 --env.scene.num-envs 1024 --agent.max-iterations 1200`
+- Evaluate: `python mjlab_ame/scripts/eval.py --checkpoint <ckpt> --num_envs 64 --steps 1500`
+- Convert Isaac Lab checkpoints: `python mjlab_ame/scripts/convert_isaac_lab_ckpt.py --input pretrained/ame1.pt --output pretrained/mjlab_ame1.pt`
+- Report part II (Chinese): chapters 7–9 of [report/实验报告.md](report/实验报告.md)
