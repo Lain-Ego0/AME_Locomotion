@@ -131,6 +131,11 @@ def ame_g1_rough_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   twist.ranges.ang_vel_z = (-1.0, 1.0)
   twist.ranges.heading = (-math.pi, math.pi)
 
+  # mjlab's base task ships a ``command_vel`` curriculum that overwrites the
+  # command ranges below with (-1, 1) at step 0.  The Isaac Lab project keeps a
+  # fixed forward-only range, so drop that term (keep the terrain curriculum).
+  cfg.curriculum.pop("command_vel", None)
+
   # --- events: stage-1 parity (no pushes / mass / com / encoder bias) ------
   for event_name in ("push_robot", "base_com", "encoder_bias"):
     cfg.events.pop(event_name, None)
