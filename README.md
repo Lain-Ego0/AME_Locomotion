@@ -235,3 +235,20 @@ The same AME G1-29DoF velocity task is ported to [mjlab 1.6.0](https://github.co
 - Evaluate: `python mjlab_ame/scripts/eval.py --checkpoint <ckpt> --num_envs 64 --steps 1500`
 - Convert Isaac Lab checkpoints: `python mjlab_ame/scripts/convert_isaac_lab_ckpt.py --input pretrained/ame1.pt --output pretrained/mjlab_ame1.pt`
 - Report part II (Chinese): chapters 7–9 of [report/实验报告.md](report/实验报告.md)
+
+### Full-scale reproduction run (2.95 G steps)
+
+mjlab's official G1 config is 30 000 iterations x 4096 envs (~2.95 G steps). A 4096-env run does not fit in a
+24 GB RTX 4090 (MuJoCo-Warp OOM), so the full-scale run uses 2 GPUs x 1536 envs and 40 000 iterations, which
+keeps the total sample count identical:
+
+```bash
+python mjlab_ame/scripts/train.py AME-G1-29DOF-MJLab-v0 \
+    --gpu-ids "[0,1]" --env.scene.num-envs 1536 \
+    --agent.max-iterations 40000 --agent.save-interval 250 \
+    --agent.run-name mjlab_ame_full_2x1536x40000
+bash mjlab_ame/scripts/watch_full_run.sh /tmp/mjlab_full3.log   # progress / ETA
+```
+
+Note: multi-GPU workers need `mjlab_ame.train_entry` (it fixes task registration in torchrunx workers and the
+`./mjlab_ame` namespace-package shadowing when launching from the repository root).
